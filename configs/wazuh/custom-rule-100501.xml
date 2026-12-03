@@ -1,0 +1,11 @@
+<group name="local,windows,sysmon,">
+  <rule id="100501" level="5">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\\\cmd\.exe$</field>
+    <description>MiniSOC: Command Prompt process launched on $(win.system.computer)</description>
+    <mitre>
+      <id>T1059.003</id>
+    </mitre>
+    <group>custom_detection,sysmon_event1,</group>
+  </rule>
+</group>

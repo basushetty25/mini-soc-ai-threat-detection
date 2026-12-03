@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Credentials
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+wazuh-passwords.txt
+
+# Virtual machine disks and exports
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+
+# Database and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Operating system
+.DS_Store
+Thumbs.db
