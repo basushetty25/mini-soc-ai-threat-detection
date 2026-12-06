@@ -1,0 +1,56 @@
+
+<ossec_config>
+
+  <!-- Wazuh Manager Connection -->
+  <client>
+    <server>
+      <address>192.168.1.100</address>
+      <port>1514</port>
+      <protocol>tcp</protocol>
+    </server>
+    <config-profile>windows</config-profile>
+    <notify_time>10</notify_time>
+    <time-reconnect>60</time-reconnect>
+    <auto_restart>yes</auto_restart>
+  </client>
+
+  <!-- Windows Event Log Monitoring -->
+  <localfile>
+    <location>Application</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <localfile>
+    <location>Security</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <localfile>
+    <location>System</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <!-- File Integrity Monitoring -->
+  <syscheck>
+    <disabled>no</disabled>
+    <frequency>43200</frequency>
+    <scan_on_start>yes</scan_on_start>
+
+    <directories realtime="yes">C:\Users</directories>
+    <directories realtime="yes">C:\ProgramData</directories>
+
+  </syscheck>
+
+  <!-- Security Configuration Assessment -->
+  <sca>
+    <enabled>yes</enabled>
+    <scan_on_start>yes</scan_on_start>
+    <interval>12h</interval>
+  </sca>
+
+  <!-- Rootcheck -->
+  <rootcheck>
+    <disabled>no</disabled>
+  </rootcheck>
+
+</ossec_config>

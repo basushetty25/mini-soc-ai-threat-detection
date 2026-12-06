@@ -1,0 +1,48 @@
+
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256,IMPHASH</HashAlgorithms>
+
+  <EventFiltering>
+
+    <!-- Process Creation -->
+    <ProcessCreate onmatch="exclude">
+    </ProcessCreate>
+
+    <!-- Network Connections -->
+    <NetworkConnect onmatch="exclude">
+    </NetworkConnect>
+
+    <!-- File Creation -->
+    <FileCreate onmatch="exclude">
+    </FileCreate>
+
+    <!-- File Deletion -->
+    <FileDelete onmatch="exclude">
+    </FileDelete>
+
+    <!-- Registry Events -->
+    <RegistryEvent onmatch="exclude">
+    </RegistryEvent>
+
+    <!-- Process Access -->
+    <ProcessAccess onmatch="exclude">
+    </ProcessAccess>
+
+    <!-- DNS Queries -->
+    <DnsQuery onmatch="exclude">
+    </DnsQuery>
+
+    <!-- Driver Loading -->
+    <DriverLoad onmatch="exclude">
+    </DriverLoad>
+
+    <!-- Image Loading -->
+    <ImageLoad onmatch="exclude">
+    </ImageLoad>
+
+    <!-- Remote Thread Creation -->
+    <CreateRemoteThread onmatch="exclude">
+    </CreateRemoteThread>
+
+  </EventFiltering>
+</Sysmon>
