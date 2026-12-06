@@ -1,0 +1,16 @@
+# Credentials and secrets
+.env
+.env.*
+*passwords.txt
+*.pem
+*.key
+*.p12
+
+# Virtual machines
+*.vdi
+*.vmdk
+*.vbox-prev
+
+# Logs and temporary files
+*.log
+*.tmp
