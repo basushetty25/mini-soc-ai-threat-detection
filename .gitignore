@@ -1,16 +1,40 @@
-# Credentials and secrets
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
 .env
 .env.*
-*passwords.txt
+!.env.example
+
+# Credentials and private keys
+*password*
 *.pem
 *.key
 *.p12
+*.pfx
+id_rsa
 
-# Virtual machines
+# Sensitive real alerts and logs
+data/real_alerts.jsonl
+data/alerts.jsonl
+*.log
+
+# Virtual machine files
 *.vdi
 *.vmdk
-*.vbox-prev
+*.vhd
+*.vhdx
+*.ova
 
-# Logs and temporary files
-*.log
+# Temporary files
 *.tmp
+*.bak
+.DS_Store
+Thumbs.db
