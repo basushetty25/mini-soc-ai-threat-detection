@@ -1,6 +1,7 @@
 
 import json
 from pathlib import Path
+from database import create_database, insert_alert
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -30,12 +31,15 @@ def extract_alert(alert):
     }
 
 
+
 def process_alerts(file_path):
-    """Read JSONL alerts and display extracted information."""
+    """Read JSONL alerts, process them and save them to SQLite."""
 
     if not file_path.exists():
         print(f"Alert file not found: {file_path}")
         return
+
+    create_database()
 
     processed_count = 0
 
@@ -47,6 +51,7 @@ def process_alerts(file_path):
 
             try:
                 alert = json.loads(line)
+
                 result = extract_alert(alert)
 
                 print("\n========== WAZUH ALERT ==========")
@@ -54,13 +59,18 @@ def process_alerts(file_path):
                 for key, value in result.items():
                     print(f"{key}: {value}")
 
+                insert_alert(result)
                 processed_count += 1
 
             except json.JSONDecodeError:
                 print(f"Invalid JSON at line {line_number}")
 
+            except (KeyError, TypeError, ValueError) as error:
+                print(f"Could not process line {line_number}: {error}")
+
     print("\n=================================")
     print(f"Total alerts processed: {processed_count}")
+
 
 
 if __name__ == "__main__":

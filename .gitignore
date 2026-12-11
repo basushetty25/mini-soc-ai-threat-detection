@@ -38,3 +38,9 @@ data/alerts.jsonl
 *.bak
 .DS_Store
 Thumbs.db
+
+# SQLite database files
+data/*.db
+data/*.db-journal
+data/*.sqlite
+data/*.sqlite3
