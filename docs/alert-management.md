@@ -18,12 +18,12 @@ Improve Mini SOC alert storage and retrieval.
 - src/alert_processor.py
 
 ## Testing
-- Database connection: Pending
-- Duplicate prevention: Pending
-- Severity filtering: Pending
-- Rule ID search: Pending
-- Recent alerts: Pending
-- Alert count: Pending
+- Database connection: done
+- Duplicate prevention: done
+- Severity filtering: done
+- Rule ID search: done
+- Recent alerts: done
+- Alert count: done
 
 ## Conclusion
 The database now supports more reliable alert storage
