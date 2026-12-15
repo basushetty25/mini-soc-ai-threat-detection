@@ -15,22 +15,22 @@ Integrate SQLite with the Python Wazuh alert processor.
 
 ## Database Table
 
-| Column | Data Type |
-|---|---|
-| id | INTEGER |
-| timestamp | TEXT |
-| rule_id | TEXT |
-| severity | INTEGER |
+| Column      | Data Type |
+|---          |---|
+| id          | INTEGER |
+| timestamp   | TEXT |
+| rule_id     | TEXT |
+| severity    | INTEGER |
 | description | TEXT |
-| agent | TEXT |
-| process | TEXT |
+| agent       | TEXT |
+| process     | TEXT |
 | command_line | TEXT |
-| mitre_id | TEXT |
+| mitre_id    | TEXT |
 
 ## Verification
-- Database created: Pending
-- Alert inserted: Pending
-- Alert retrieved: Pending
+- Database created: Yes
+- Alert inserted:  Yes
+- Alert retrieved: Yes
 
 ## Conclusion
 The Mini SOC system can now process sample Wazuh alerts
