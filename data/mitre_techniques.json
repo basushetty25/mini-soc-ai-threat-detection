@@ -1,0 +1,33 @@
+
+[
+  {
+    "technique_id": "T1059.003",
+    "technique_name": "Windows Command Shell",
+    "tactic": "Execution",
+    "description": "Adversaries may abuse the Windows command shell to execute commands and scripts."
+  },
+  {
+    "technique_id": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "description": "Adversaries may abuse PowerShell commands and scripts."
+  },
+  {
+    "technique_id": "T1059.005",
+    "technique_name": "Visual Basic",
+    "tactic": "Execution",
+    "description": "Adversaries may use Visual Basic for execution."
+  },
+  {
+    "technique_id": "T1547.001",
+    "technique_name": "Registry Run Keys / Startup Folder",
+    "tactic": "Persistence",
+    "description": "Adversaries may configure programs to execute during system startup."
+  },
+  {
+    "technique_id": "T1055",
+    "technique_name": "Process Injection",
+    "tactic": "Defense Evasion",
+    "description": "Adversaries may inject code into processes to evade defenses."
+  }
+]
