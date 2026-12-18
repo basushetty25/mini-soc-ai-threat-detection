@@ -1,4 +1,4 @@
-
+﻿
 import sqlite3
 import sys
 from pathlib import Path
@@ -19,6 +19,9 @@ MITRE_FILE = DATA_DIR / "mitre_techniques.json"
 
 sys.path.insert(0, str(SRC_DIR))
 
+from ai_analyzer import analyze_alert
+
+
 from database import create_database
 from mitre_mapper import enrich_alerts
 
@@ -29,7 +32,7 @@ from mitre_mapper import enrich_alerts
 
 st.set_page_config(
     page_title="Mini SOC Dashboard",
-    page_icon="🛡️",
+    page_icon="ðŸ›¡ï¸",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -104,7 +107,7 @@ def load_alerts():
 # --------------------------------------------------
 
 st.markdown(
-    '<p class="main-title">🛡️ Mini SOC Dashboard</p>',
+    '<p class="main-title">ðŸ›¡ï¸ Mini SOC Dashboard</p>',
     unsafe_allow_html=True
 )
 
@@ -116,7 +119,6 @@ st.markdown(
 )
 
 st.divider()
-
 
 # --------------------------------------------------
 # 6. SIDEBAR
@@ -275,8 +277,8 @@ with chart_col:
 with summary_col:
     st.markdown("**Severity classification**")
     st.write("High: 12 and above")
-    st.write("Medium: 7–11")
-    st.write("Low: 0–6")
+    st.write("Medium: 7â€“11")
+    st.write("Low: 0â€“6")
 
     st.metric(
         "Average Severity",
@@ -518,6 +520,25 @@ else:
 
 
 # --------------------------------------------------
+# 17. AI-ASSISTED ALERT ANALYSIS
+# --------------------------------------------------
+
+if not filtered.empty:
+    st.divider()
+    st.subheader("AI-Assisted Alert Analysis")
+    st.warning(
+        "AI analysis is advisory. Verify findings using "
+        "Wazuh logs and other investigation evidence."
+    )
+
+    if st.button("Analyze Selected Alert with Local AI", type="primary"):
+        with st.spinner("Ollama is analyzing the selected security alert..."):
+            analysis = analyze_alert(selected_alert.to_dict())
+
+        st.markdown("### AI Analysis")
+        st.markdown(analysis)
+
+# --------------------------------------------------
 # 17. FOOTER
 # --------------------------------------------------
 
@@ -531,3 +552,6 @@ st.caption(
     "Educational cybersecurity monitoring project. "
     "Alert data is displayed from the local SQLite database."
 )
+
+
+
